@@ -1,0 +1,612 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bg: #faf8f4;
+  --ink: #2f2a25;
+  --muted: #75695c;
+  --line: #e2dbd0;
+  --accent: #8a7355;
+  --error-bg: #fdecec;
+  --error-ink: #a3312a;
+  --ok-bg: #e9f3ea;
+  --ok-ink: #2f6b37;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+#root {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0 0 28px;
+  font-size: 14px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+label.optional::after {
+  content: "（选填）";
+  font-weight: 400;
+  color: var(--muted);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.row > label {
+  flex: 1;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-weight: 500;
+}
+
+.status {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.status.error {
+  background: var(--error-bg);
+  color: var(--error-ink);
+}
+
+.status.ok {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.preview {
+  max-width: 200px;
+  border-radius: 8px;
+  display: block;
+  margin-top: 8px;
+}
+
+header.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+header.topbar button {
+  padding: 6px 12px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.topbar-actions button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+.stats-table th,
+.stats-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stats-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stats-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.stats-table th.sortable:hover {
+  color: var(--ink);
+}
+
+.search-input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.manage-date {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field-hint {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.field-hint.warn {
+  color: var(--error-ink);
+}
+
+.manage-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.manage-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gallery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gallery-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.gallery-thumb {
+  width: 96px;
+  height: 192px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: var(--bg);
+  cursor: zoom-in;
+}
+
+/* 一天一组多张时缩略图并排，每张缩小一点，太多就换行，不把右边的文字挤没。 */
+.gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 50%;
+}
+
+.gallery-thumbs.series .gallery-thumb {
+  width: 72px;
+  height: 144px;
+}
+
+/* 已发布（date <= 今天）的行不能拖动排序，淡化一下表示"锁住了"——
+   跟 .me-layer-panel.disabled 用的是同一个透明度数值，保持一致。 */
+.gallery-row.locked {
+  opacity: 0.6;
+}
+
+.locked-badge {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 6px;
+  align-self: flex-start;
+}
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  cursor: zoom-out;
+}
+
+.lightbox-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.content-runway {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.content-runway.warning {
+  color: var(--error-ink);
+}
+
+.gallery-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gallery-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+button.danger {
+  background: transparent;
+  color: var(--error-ink);
+  border: 1px solid var(--error-ink);
+}
+
+.drag-handle {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: grab;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+fieldset.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+fieldset.checklist legend {
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.checklist-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.checklist-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* 印记调整工具（独立子页面，移植自 scripts/mark-editor.html） */
+.me-page {
+  display: flex;
+  min-height: 640px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.me-canvas-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+  position: relative;
+}
+
+.me-canvas-area canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  touch-action: none;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.me-empty {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  max-width: 320px;
+}
+
+.me-sidebar {
+  width: 360px;
+  flex-shrink: 0;
+  background: #fff;
+  border-left: 1px solid var(--line);
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.me-title {
+  font-size: 16px;
+  margin: 0;
+}
+
+.me-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.me-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.me-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.me-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.me-row input[type="range"] {
+  flex: 1;
+}
+
+.me-val {
+  font-size: 11px;
+  color: var(--muted);
+  width: 42px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.me-preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.me-preset-btn {
+  border: 1px solid var(--line);
+  background: #fafaf7;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.me-preset-btn.active {
+  border-color: var(--accent);
+  background: #fdf0ef;
+  color: var(--accent);
+}
+
+.me-color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.me-color-row input[type="color"] {
+  width: 44px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0;
+  background: none;
+}
+
+.me-color-row button {
+  flex: 1;
+}
+
+.me-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.me-hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.me-layer-panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.me-layer-panel.disabled {
+  opacity: 0.45;
+}
+
+.me-layer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 一组图的缩略图排（上传页、编辑页共用，见 ImageSeriesEditor） */
+.series-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.series-thumb {
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.series-thumb img {
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.series-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.series-label.first {
+  color: var(--accent);
+}
+
+.series-new {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.series-tools {
+  display: flex;
+  gap: 4px;
+}
+
+.series-tools button {
+  flex: 1;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.series-replace {
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.gallery-count {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}

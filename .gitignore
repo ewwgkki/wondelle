@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.local
+.env*.local
+.expo/
+dist/
+web-build/
+build/
+*.tsbuildinfo
+supabase/.temp/
+.DS_Store
+*.log
+wondelle-admin-dist.zip
