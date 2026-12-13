@@ -5,11 +5,11 @@
 <h1 align="center">Wondelle</h1>
 
 <p align="center">
-  <b>One wallpaper. One little story. Every day.</b>
+  <b>One wallpaper. A few quiet words. Every day.</b>
 </p>
 
 <p align="center">
-  A quiet daily ritual for your phone: each day brings one hand-picked wallpaper and a short story to go with it. No endless feed, no search box, just today's little wonder.
+  A quiet daily ritual for your phone: each day brings one hand-picked wallpaper and a few quiet words to go with it. No endless feed, no search box, just today's little wonder.
 </p>
 
 <p align="center">
@@ -32,21 +32,21 @@
 
 ---
 
-> **What's in this repository:** the software only, meaning the Android/iOS app, the content admin and the database setup. The wallpapers, stories and the Elsie & Mi artwork live on the server and are not part of this repository. See [Content and artwork](#content-and-artwork).
+> **What's in this repository:** the software only, meaning the Android/iOS app, the content admin and the database setup. The wallpapers, their texts and the Elsie & Mi artwork live on the server and are not part of this repository. See [Content and artwork](#content-and-artwork).
 
 ## Why Wondelle
 
-- **One thing a day, done well.** Wondelle is not a wallpaper search engine. Every day has its own featured piece, chosen and paired with a story by hand.
-- **The story is the point.** Each wallpaper comes with a short story in Chinese and English, shown beside the picture rather than printed on it, so the wallpaper stays clean.
+- **One thing a day, done well.** Wondelle is not a wallpaper search engine. Every day has its own featured piece, chosen and paired with its words by hand.
+- **Words to linger on.** Each wallpaper comes with a short text in Chinese and English, shown beside the picture rather than printed on it, so the wallpaper stays clean.
 - **Made for phone screens.** Every wallpaper is a tall portrait image with room at the top for the status bar.
 - **No account needed to start.** Open the app and today's wallpaper is there. Create an account only if you want your favorites and unlocks to follow you to another phone.
-- **Shares that look good.** Share a wallpaper as a poster with its title, the first line of its story and a handwritten date.
+- **Shares that look good.** Share a wallpaper as a poster with its title, the first line of its text and a handwritten date.
 
 ## Features
 
 **Today**
 
-- Today's wallpaper and story, full screen. Some days come as a set of several images; swipe through them.
+- Today's wallpaper and its text, full screen. Some days come as a set of several images; swipe through them.
 - Save the wallpaper to your photos in one tap.
 - Share it as a poster, with the text copied for apps that only send the picture.
 
@@ -69,13 +69,13 @@
 
 **Content admin**
 
-- A small password-protected web app for publishing: upload an image, write the title and story in both languages, pick a category and a date.
+- A small password-protected web app for publishing: upload an image, write the title and text in both languages, pick a category and a date.
 - Drag to reorder the schedule, multi-image sets per day, a publish checklist, adjustable JPEG quality for display and preview copies, and a mark editor for placing the signature.
 - Stats, registered users, internal testers and messages from the in-app contact form.
 
 ## Privacy
 
-- The app talks to its own Supabase backend to load wallpapers and stories, and to keep your favorites, downloads and unlocks. An anonymous session is created on first launch so this works without an account.
+- The app talks to its own Supabase backend to load wallpapers and their texts, and to keep your favorites, downloads and unlocks. An anonymous session is created on first launch so this works without an account.
 - If you create an account, your email address is stored by Supabase Auth. Deleting your account in the app removes it with all of its data.
 - Purchases go through Google Play. The app sends the purchase token to the backend to verify it.
 - Free users see a banner ad from Google AdMob. Anyone who has bought an unlock never sees ads.
@@ -168,7 +168,7 @@ npm run dev
 
 ## Content and artwork
 
-The wallpapers, the stories, the Elsie & Mi signature, seal and lettering, and the app icon are not covered by the GPL. They are © Elsie & Mi, all rights reserved. The images in `mobile/assets/` and `admin/public/` are included only so the project builds; please replace them with your own if you publish a build of your own.
+The wallpapers, their texts, the Elsie & Mi signature, seal and lettering, and the app icon are not covered by the GPL. They are © Elsie & Mi, all rights reserved. The images in `mobile/assets/` and `admin/public/` are included only so the project builds; please replace them with your own if you publish a build of your own.
 
 ## License
 

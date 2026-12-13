@@ -1,6 +1,6 @@
 # Wondelle admin
 
-The content admin for Wondelle: a small password-protected web app for publishing each day's wallpaper and story. React, Vite and Supabase, with one admin account.
+The content admin for Wondelle: a small password-protected web app for publishing each day's wallpaper and its text. React, Vite and Supabase, with one admin account.
 
 ## Run locally
 
