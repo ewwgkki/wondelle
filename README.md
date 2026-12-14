@@ -20,6 +20,12 @@
   <a href="https://play.google.com/store/apps/details?id=com.wondelle.app"><b>Get it on Google Play</b></a>
   ·
   <a href="https://github.com/ewwgkki/wondelle/releases">All releases</a>
+  ·
+  <a href="https://elsiemi.com/#wondelle">Website</a>
+  ·
+  <a href="https://elsiemi.com/wondelle/gallery/">Web gallery</a>
+  ·
+  <a href="https://github.com/sponsors/ewwgkki">Sponsor me ♥</a>
 </p>
 
 <p align="center">
@@ -40,6 +46,7 @@
 - **Words to linger on.** Each wallpaper comes with a short text in Chinese and English, shown beside the picture rather than printed on it, so the wallpaper stays clean.
 - **Made for phone screens.** Every wallpaper is a tall portrait image with room at the top for the status bar.
 - **No account needed to start.** Open the app and today's wallpaper is there. Create an account only if you want your favorites and unlocks to follow you to another phone.
+- **Every past day on the web.** The [Wondelle Gallery](https://elsiemi.com/wondelle/gallery/) on elsiemi.com lets you browse past days in English, Chinese or French, so you can look around without installing the app.
 - **Shares that look good.** Share a wallpaper as a poster with its title, the first line of its text and a handwritten date.
 
 ## Features
@@ -168,7 +175,7 @@ npm run dev
 
 ## Content and artwork
 
-The wallpapers, their texts, the Elsie & Mi signature, seal and lettering, and the app icon are not covered by the GPL. They are © Elsie & Mi, all rights reserved. The images in `mobile/assets/` and `admin/public/` are included only so the project builds; please replace them with your own if you publish a build of your own.
+Wondelle is made by [Elsie & Mi](https://elsiemi.com/), a one-person studio. The wallpapers, their texts, the Elsie & Mi signature, seal and lettering, and the app icon are not covered by the GPL. They are © Elsie & Mi, all rights reserved. The images in `mobile/assets/` and `admin/public/` are included only so the project builds; please replace them with your own if you publish a build of your own.
 
 ## License
 
