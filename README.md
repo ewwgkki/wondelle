@@ -24,6 +24,8 @@
   <a href="https://elsiemi.com/#wondelle">Website</a>
   ·
   <a href="https://elsiemi.com/wondelle/gallery/">Web gallery</a>
+  ·
+  <a href="https://github.com/sponsors/ewwgkki">Sponsor me ♥</a>
 </p>
 
 <p align="center">
